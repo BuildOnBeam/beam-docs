@@ -88,7 +88,7 @@ const config: DocsThemeConfig = {
         <meta name="apple-mobile-web-app-title" content="Beam" />
         <meta name="description" content={ogDescription} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@buildonbeam" />
+        <meta name="twitter:site" content="@BeamFDN" />
         <meta name="twitter:image" content={ogImage} />
         <meta property="og:title" content={ogTitle} />
         <meta property="og:description" content={ogDescription} />
