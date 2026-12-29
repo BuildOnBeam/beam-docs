@@ -46,8 +46,8 @@ export default {
     newWindow: true,
   },
   support: {
-    title: 'Get support ↗',
-    href: 'https://support.onbeam.com/hc/en-us',
+    title: 'Help on Discord ↗',
+    href: 'https://discord.com/invite/beamcommunity',
     newWindow: true,
   },
 };
