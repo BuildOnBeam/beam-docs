@@ -3,29 +3,35 @@
 In order to list an asset of a Player you need to give us some information about the listing.
 
 ```typescript
-const transaction = await beam.marketplace.listAsset('profile-seller-id', {
-    assetAddress: '0x...',
-    assetId: '1',
-    quantity: 1 // You can list multiple 1155 assets from the same token, defaults to 1
-    price: '1000', // Listing price in BEAM token
-    sellType: 'FixedPrice' // AscendingAuction, DescendingAuction or FixedPrice
-    currency: 'USDC' // Defaults to BEAM. Find all available options through the getCurrencies() method;
+import { SellAssetRequestInput } from "@onbeam/player-api-client";
+
+const operation = await beam.marketplace.listAsset("profile-seller-id", {
+  assetAddress: "0x...",
+  assetId: "1",
+  quantity: 1, // required, you can list multiple 1155 assets from the same token
+  price: "1000", // Listing price, in the currency below
+  sellType: SellAssetRequestInput.sellType.FIXED_PRICE, // AscendingAuction, DescendingAuction or FixedPrice
+  currency: SellAssetRequestInput.currency.USDC, // Defaults to BEAM. Find all available options through the getChainCurrencies() method
 });
 
 // {
 //   "status": "Pending",
+//   "processing": "Execute",
+//   "authProvider": "Any",
 //   "id": "string",
-//   "createdAt": "2024-06-06T10:48:36.627Z",
-//   "updatedAt": "2024-06-06T10:48:36.627Z",
+//   "createdAt": "2024-06-06T10:27:00.304Z",
+//   "updatedAt": "2024-06-06T10:27:00.304Z",
 //   "gameId": "string",
 //   "userId": "string",
-//   "chainId": 0,
+//   "chainId": 13337,
 //   "url": "string",
-//   "transactions": [
-//     (...)
+//   "actions": [
+//     {
+//       "type": "MarketplaceListAsset",
+//       (...)
+//     }
 //   ]
 // }
-
 ```
 
 The Operation returned by the method needs to be signed. Learn more about Operations here: [Operations introduction](../operations/introduction).
@@ -34,49 +40,36 @@ Different intricacies on the different selling types will be provided at a later
 
 ## Accessing listed items for your game
 
-At the moment, we provide a method that allows you to retrieve all the listed items of a Player. Since we just listed an item, you can now verify whenever the item is actually for sale by calling `getListedAssetsForProfile` method:
+At the moment, we provide a method that allows you to retrieve all the listed items of a Player. Since we just listed an item, you can now verify whenever the item is actually for sale by calling `getListedAssetsForUser` method:
 
 ```typescript
-const listings = await beam.marketplace.getListedAssetsForProfile(
+const listings = await beam.marketplace.getListedAssetsForUser(
   "profile-seller-id",
   {
-    offset: 0, // optional, defaults to 0
-    limit: 10, // optional, defaults to 10
+    limit: 10, // optional
   }
 );
 
 // {
 //   "data": [
 //     {
-//       "marketplaceId": "string",
-//       "price": "string",
-//       "sellType": "string",
-//       "startPrice": "string",
-//       "endPrice": "string",
-//       "platformFee": 0,
-//       "royaltyFee": 0,
-//       "currency": "string",
-//       "startTime": "string",
-//       "endTime": "string",
-//       "quantityListed": 0,
-//       "orderId": "string",
+//       "id": "string",
+//       "side": "string",
+//       "status": "active",
+//       "assetAddress": "string",
+//       "assetId": "string",
+//       "contractKind": "string",
+//       "maker": "string",
+//       "price": {
+//         "currency": { "address": "string", "symbol": "USDC", "decimals": 6 },
+//         "amount": { "raw": "string", "decimal": 0, "usd": 0, "native": 0 }
+//       },
+//       "quantityFilled": 0,
+//       "quantityRemaining": 0,
 //       "expiresAt": "string",
-//       "sellerAddress": "string",
-//       "contractId": "string",
-//       "nft": {
-//         "marketplaceId": "string",
-//         "name": "string",
-//         "imageUrl": "string",
-//         "assetType": "string",
-//         "assetAddress": "string",
-//         "assetId": "string"
-//       }
+//       "createdAt": "string"
 //     }
 //   ],
-//   "pagination": {
-//     "count": 0,
-//     "limit": 10,
-//     "offset": 0
-//   }
+//   "continuation": null
 // }
 ```

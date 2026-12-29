@@ -5,7 +5,7 @@ import { Callout } from "nextra/components";
 We offer an SDK that allows you to easily integrate the Beam Network into your game. The SDK is designed to be easy to use and provides a wide range of features to help you get started quickly. It uses self-custodial Player Profiles.
 
 ### Installation
-To install Beam SDK for Unity you have to add following dependencies:
+The SDK requires Unity 2020.3 or newer. To install Beam SDK for Unity you have to add following dependencies:
 
 #### Option 1 - manifest.json
 
@@ -30,7 +30,7 @@ https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask
 
 <Callout type="info" emoji="ℹ️">
     Note: using  `https://github.com/BuildOnBeam/beam-sdk-unity.git?path=/Unity` will always default to the newest version of the main branch. You probably should lock the url to particular release to avoid potential compatibility issues.
-    To do so, add `#vX.X.X` to the url, like this: `https://github.com/BuildOnBeam/beam-sdk-unity.git?path=/Unity#v1.0.0`.
+    To do so, add `#vX.X.X` to the url, like this: `https://github.com/BuildOnBeam/beam-sdk-unity.git?path=/Unity#v1.3.0`.
 </Callout>
 
 ---
@@ -44,6 +44,8 @@ var beamClient = gameObject.AddComponent<BeamClient>()
                 .SetDebugLogging(true) // optional, defaults to false
                 .SetStorage(yourCustomStorageImplementation); // optional, defaults to PlayerPrefs storage;
 ```
+
+`CreateSessionAsync`, `GetActiveSessionAsync`, `RevokeSessionAsync` and `SignOperationAsync` use Beam Testnet (chain ID `13337`) unless you pass a `chainId`, also with `BeamEnvironment.Production`. For Mainnet, pass `chainId: 4337`.
 
 ---
 

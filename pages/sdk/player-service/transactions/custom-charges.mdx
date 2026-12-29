@@ -2,7 +2,7 @@
 title: Custom charges
 ---
 
-### Custom charges of in-game currencies (coming soon)
+### Custom charges of in-game currencies
 
 Another — and probably the most interesting option for most developers - is charging in-game (ERC-20) tokens as a form of payment for transactions. To easily explain the flexibility this gives you, let's assume you have an in-game token called 'Gold'. Users obtain Gold either through playing your game, or by making an in-app purchase, and you would like to charge users their Gold when you handle a transaction for them.
 
@@ -15,25 +15,41 @@ You could charge your users an X amount of Gold by simply creating a policy and 
 Eventually, you as a game developer will be responsible for funding the BEAM for all the transactions that are ran through our service, so if you take away in-game Gold, you have to consider if it is economically viable to make this transaction. Let's assume a single transaction on Beam costs < 0.001 BEAM, and a single Gold (coin) costs the user $0.05 to obtain - this means that the transaction through the policy is not only economically viable but it also allows you to to sponsor quite a few transactions for the user as the single Gold paid for the transaction tenfold.
 
 ```typescript
-const transaction = await beam.assetsV2.transferAssetV2("sending-user-entity-id", {
+const operation = await beam.assets.transferAsset("sending-user-entity-id", {
   assets: [
-    receiverEntityId: "receiving-user-entity-id",
-    assetAddress: "your-contract-address",
-    assetId: "73",
-    amountToTransfer: 1,
-  ]
+    {
+      receiverEntityId: "receiving-user-entity-id",
+      assetAddress: "your-contract-address",
+      assetId: "73",
+      amountToTransfer: 1,
+    },
+  ],
   // ...
   sponsor: false, // 👈 This handles the transaction to be self paid
-  policyId: "cl..", // 👈 This triggers the custom policy to be used
+  policyId: "cl..", // 👈 This triggers the custom policy to be used, only applies when sponsor is false
 });
 
 // {
-//   "status": "success",
-//   "type": "custodial",
-//   "transactionHash": '0x71f3f259568e9875c41a4350a3912a3a7650d9321ccd1d57641241128b4e504f',
-//   "explorerUrl": "https://subnets.avax.network/beam/0x71f3f259568e9875c41a4350a3912a3a7650d9321ccd1d57641241128b4e504f"
+//   "status": "Pending",
+//   "processing": "Execute",
+//   "authProvider": "Any",
+//   "id": "string",
+//   "createdAt": "2024-06-06T10:27:00.304Z",
+//   "updatedAt": "2024-06-06T10:27:00.304Z",
+//   "gameId": "string",
+//   "userId": "string",
+//   "chainId": 13337,
+//   "url": "string",
+//   "actions": [
+//     {
+//       "type": "TransferNFTs",
+//       (...)
+//     }
+//   ]
 // }
 ```
+
+The Operation returned by the method needs to be signed. Learn more about Operations here: [Operations introduction](../operations/introduction).
 
 ### Alternative methods of handling transactions
 

@@ -26,10 +26,10 @@ After the address is whitelisted, minting an asset is as simple as creating a ne
 ```typescript
 const player = await beam.profiles.getProfile("your-player-id");
 
-const mint = await beam.transactions.createTransaction("your-minter-id", {
+const mint = await beam.transactionsV2.createProfileTransactionV2("your-minter-id", {
   interactions: [
     {
-      contract: "0x9eeaecbe2884aa7e82f450e3fc174f30fc2a8de3",
+      contractAddress: "0x9eeaecbe2884aa7e82f450e3fc174f30fc2a8de3",
       functionName: "_mint",
       functionArgs: [player.wallets[0].address, "arg-2", "arg-3", "arg-4"],
     },

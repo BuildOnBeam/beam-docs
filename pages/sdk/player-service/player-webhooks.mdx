@@ -20,6 +20,8 @@ Setup a reachable URL to your service, which will receive a POST request with th
     "gameId": "cltr7dre601ahakla28hbtuim",
     "requestId": "cm8pw6v2i013ow203htb794ic", // optional when coming from Session flow
     "entityId": "yourPlayerEntityId",
+    "entities": [{ "entityId": "yourPlayerEntityId" }], // entity IDs connected for this user
+    "emailAddress": "string", // partially masked
     "authProvider": "Google", // any of ["Any", "Google", "Apple", "Discord"]
     "user": {
         "id": "cm0y2wsnk01il820ubo0qo8lb",
@@ -27,10 +29,6 @@ Setup a reachable URL to your service, which will receive a POST request with th
             {
                 "chainId": 13337,
                 "address": "0x5fDf55d9b88e0d52bD710aA2CB76434e0d6A20c7"
-            },
-            {
-                "chainId": 531050104,
-                "address": "0x956e21658e3B356C8F88aE3D5163cBb5Bc3Eef3a"
             }
         ]
     },

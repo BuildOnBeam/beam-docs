@@ -13,7 +13,7 @@ If an ERC-20 contract is registered for your game, you are able to manage the ER
 In the example below, we are not considering more complicated features like sponsoring transactions just yet - the transaction will be paid for by you - the game developer.
 
 ```typescript
-const transaction = await beam.assets.transferTokenV3("entity-id-of-user", {
+const operation = await beam.assets.transferToken("entity-id-of-user", {
   receiverEntityId: "your-receiver-entity-id",
   assetAddress: "your-contract-address",
   amountToTransfer: "10", // 10 means 10 - we don't expect you to consider any other format like gwei
@@ -21,15 +21,20 @@ const transaction = await beam.assets.transferTokenV3("entity-id-of-user", {
 
 // {
 //   "status": "Pending",
+//   "processing": "Execute",
+//   "authProvider": "Any",
 //   "id": "string",
 //   "createdAt": "2024-06-06T10:27:00.304Z",
 //   "updatedAt": "2024-06-06T10:27:00.304Z",
 //   "gameId": "string",
 //   "userId": "string",
-//   "chainId": 0,
+//   "chainId": 13337,
 //   "url": "string",
-//   "transactions": [
-//      (...)
+//   "actions": [
+//     {
+//       "type": "TransferToken",
+//       (...)
+//     }
 //   ]
 // }
 ```
@@ -41,24 +46,33 @@ The Operation returned by the method needs to be signed. Learn more about Operat
 Asset transfers work in a similar fashion as ERC-20 token transfers, but instead of calling `transferToken`, you will need to call the `transferAsset` method and pass an `assetId` property for the asset you want to move around.
 
 ```typescript
-const transaction = await beam.assets.transferAssetV3("entity-id-of-user", {
-  receiverEntityId: "your-receiver-entity-id",
-  assetAddress: "your-contract-address",
-  assetId: "73",
-  amountToTransfer: 1, // amountToTransfer is related to 1155, defaults to 1 and doesn't have to be passed for ERC721 contracts.
+const operation = await beam.assets.transferAsset("entity-id-of-user", {
+  assets: [
+    {
+      receiverEntityId: "your-receiver-entity-id",
+      assetAddress: "your-contract-address",
+      assetId: "73",
+      amountToTransfer: 1, // amountToTransfer is related to 1155, defaults to 1 and doesn't have to be passed for ERC721 contracts.
+    },
+  ],
 });
 
 // {
 //   "status": "Pending",
+//   "processing": "Execute",
+//   "authProvider": "Any",
 //   "id": "string",
 //   "createdAt": "2024-06-06T10:27:00.304Z",
 //   "updatedAt": "2024-06-06T10:27:00.304Z",
 //   "gameId": "string",
 //   "userId": "string",
-//   "chainId": 0,
+//   "chainId": 13337,
 //   "url": "string",
-//   "transactions": [
-//      (...)
+//   "actions": [
+//     {
+//       "type": "TransferNFTs",
+//       (...)
+//     }
 //   ]
 // }
 ```
@@ -68,22 +82,27 @@ const transaction = await beam.assets.transferAssetV3("entity-id-of-user", {
 Lastly - we offer the possibility to transfer our native token: BEAM. Depending on the context of your game, you might want to be able to transfer the native token around between profiles.
 
 ```typescript
-const transaction = await beam.assets.transferNativeTokenV3("entity-id-of-user", {
+const operation = await beam.assets.transferNativeToken("entity-id-of-user", {
   receiverEntityId: "your-receiver-entity-id",
   amountToTransfer: "10", // 10 means 10 - we don't expect you to consider any other format like gwei
 });
 
 // {
 //   "status": "Pending",
+//   "processing": "Execute",
+//   "authProvider": "Any",
 //   "id": "string",
 //   "createdAt": "2024-06-06T10:27:00.304Z",
 //   "updatedAt": "2024-06-06T10:27:00.304Z",
 //   "gameId": "string",
 //   "userId": "string",
-//   "chainId": 0,
+//   "chainId": 13337,
 //   "url": "string",
-//   "transactions": [
-//      (...)
+//   "actions": [
+//     {
+//       "type": "TransferToken",
+//       (...)
+//     }
 //   ]
 // }
 ```

@@ -6,7 +6,7 @@ title: Programmatic decentralized token conversion on Beam
 
 The API allows you to convert any in-game tokens or BEAM associated with a profile, using Beam's **decentralized exchange** [swap.onbeam.com](https://swap.onbeam.com).
 Conversion rates are determined via an _Automated Market Maker_ mechanism, and depend on supply and demand of the respective tokens.
-You can learn more about setting up a _liquidity pool_ for your own tokens [here](https://docs.onbeam.com/chain/beam-ecosystem/amm#how-do-i-provide-liquidity), in order to enable trading.
+You can learn more about setting up a _liquidity pool_ for your own tokens [here](https://docs.onbeam.com/chain/beam-ecosystem/amm#how-can-i-provide-liquidity), in order to enable trading.
 
 ## General flow
 
@@ -51,21 +51,35 @@ const quoteOutput = await beam.exchange.getQuoteForOutput(
 
 In this case we can expect to get 10.1 BEAM for 1000 of our tokens.
 If the player is happy with the result, we execute the swap by simply passing in the result of the previous
-call to `convertInputs`, which makes sure we spend _exactly_ 1000 in-game tokens, and receive _at least_ 10.1 BEAM.
+call to `convertInput`, which makes sure we spend _exactly_ 1000 in-game tokens, and receive _at least_ 10.1 BEAM.
 
 ```typescript
-const swapTransaction = await beam.exchange.convertInput(
+const swapOperation = await beam.exchange.convertInput(
   "entity-id",
   quoteOutput
 );
 
 // {
-//   "status": "success",
-//   "type": "custodial",
-//   "transactionHash": '0x71f3f259568e9875c41a4350a3912a3a7650d9321ccd1d57641241128b4e504f',
-//   "explorerUrl": "https://subnets.avax.network/beam/0x71f3f259568e9875c41a4350a3912a3a7650d9321ccd1d57641241128b4e504f"
+//   "status": "Pending",
+//   "processing": "Execute",
+//   "authProvider": "Any",
+//   "id": "string",
+//   "createdAt": "2024-06-06T10:27:00.304Z",
+//   "updatedAt": "2024-06-06T10:27:00.304Z",
+//   "gameId": "string",
+//   "userId": "string",
+//   "chainId": 13337,
+//   "url": "string",
+//   "actions": [
+//     {
+//       "type": "ExchangeConvert",
+//       (...)
+//     }
+//   ]
 // }
 ```
+
+The Operation returned by the method needs to be signed. Learn more about Operations here: [Operations introduction](../operations/introduction).
 
 ## Converting with an exact output amount
 
@@ -87,18 +101,32 @@ const quoteInput = await beam.exchange.getQuoteForInput(
 // }
 ```
 
-Calling `convertOutput` with the result above makes sure we spend _a maximum_ of 42.1 in-game tokens, and receive _exactly_ 10 jewels.
+Calling `convertToOutput` with the result above makes sure we spend _a maximum_ of 42.1 in-game tokens, and receive _exactly_ 10 jewels.
 
 ```typescript
-const swapTransaction = await beam.exchange.convertOutput(
+const swapOperation = await beam.exchange.convertToOutput(
   "entity-id",
   quoteInput
 );
 
 // {
-//   "status": "success",
-//   "type": "custodial",
-//   "transactionHash": '0x71f3f259568e9875c41a4350a3912a3a7650d9321ccd1d57641241128b4e504f',
-//   "explorerUrl": "https://subnets.avax.network/beam/0x71f3f259568e9875c41a4350a3912a3a7650d9321ccd1d57641241128b4e504f"
+//   "status": "Pending",
+//   "processing": "Execute",
+//   "authProvider": "Any",
+//   "id": "string",
+//   "createdAt": "2024-06-06T10:27:00.304Z",
+//   "updatedAt": "2024-06-06T10:27:00.304Z",
+//   "gameId": "string",
+//   "userId": "string",
+//   "chainId": 13337,
+//   "url": "string",
+//   "actions": [
+//     {
+//       "type": "ExchangeConvert",
+//       (...)
+//     }
+//   ]
 // }
 ```
+
+The Operation returned by the method needs to be signed. Learn more about Operations here: [Operations introduction](../operations/introduction).

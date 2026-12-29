@@ -28,11 +28,11 @@ Now that the match is created, player A needs an opponent. Whenever matches are 
 
 In order to do that, you want both players to select an asset belonging to one of your on-chain contracts. Whenever the player picks their own assets - or whenever you want Player A to select an asset from player B, and vice versa for player B - that's up to you.
 
-To list the assets per profile, you could use the `getProfileAssets` method:
+To list the assets per profile, you could use the `getProfileAssetsForGamePostV2` method:
 
 ```typescript
-const playerAssets = await beam.assets.getProfileAssets("your-player-a-id", {
-  assetAddress: "0x9eeaecbe2884aa7e82f450e3fc174f30fc2a8de3",
+const playerAssets = await beam.assetsV2.getProfileAssetsForGamePostV2("your-player-a-id", {
+  contract: "0x9eeaecbe2884aa7e82f450e3fc174f30fc2a8de3",
 });
 ```
 
@@ -41,11 +41,14 @@ Once both players selected their assets, they need to be moved to the match prof
 Transferring player A's asset:
 
 ```typescript
-const transfer = await beam.assets.transfer({
-  senderEntityId: "your-player-a-id",
-  receiverEntityId: "your-match-id",
-  assetAddress: "0x9eeaecbe2884aa7e82f450e3fc174f30fc2a8de3",
-  tokenId: 23,
+const transfer = await beam.assetsV2.transferAssetV2("your-player-a-id", {
+  assets: [
+    {
+      receiverEntityId: "your-match-id",
+      assetAddress: "0x9eeaecbe2884aa7e82f450e3fc174f30fc2a8de3",
+      assetId: "23",
+    },
+  ],
 });
 
 // {
@@ -59,11 +62,14 @@ const transfer = await beam.assets.transfer({
 Player B's asset:
 
 ```typescript
-const transfer = await beam.assets.transfer({
-  senderEntityId: "your-player-b-id",
-  receiverEntityId: "your-match-id",
-  assetAddress: "0x9eeaecbe2884aa7e82f450e3fc174f30fc2a8de3",
-  tokenId: 76,
+const transfer = await beam.assetsV2.transferAssetV2("your-player-b-id", {
+  assets: [
+    {
+      receiverEntityId: "your-match-id",
+      assetAddress: "0x9eeaecbe2884aa7e82f450e3fc174f30fc2a8de3",
+      assetId: "76",
+    },
+  ],
 });
 
 // {
@@ -76,18 +82,18 @@ const transfer = await beam.assets.transfer({
 
 You are able to validate the existence of the asset in the match-profile by simply calling the same method as you already used for the earlier step where the players had to select their assets.
 
-In this case, assuming that you are not re-using match profiles, validating the `count` property would be enough to see if the match is ready to begin, simply by checking the existence of two assets:
+In this case, assuming that you are not re-using match profiles, validating the number of entries in `data` would be enough to see if the match is ready to begin, simply by checking the existence of two assets:
 
 ```typescript
-const matchAssets = await beam.assets.getProfileAssets("your-match-id", {
-  assetAddress: "0x9eeaecbe2884aa7e82f450e3fc174f30fc2a8de3",
+const matchAssets = await beam.assetsV2.getProfileAssetsForGamePostV2("your-match-id", {
+  contract: "0x9eeaecbe2884aa7e82f450e3fc174f30fc2a8de3",
 });
 
 // {
-//   "data": [],
-//   "pagination": {
-//      "count": 2,
-//      ...
-//   }
+//   "data": [
+//     { "assetId": "23", ... },
+//     { "assetId": "76", ... }
+//   ],
+//   "continuation": null
 // }
 ```

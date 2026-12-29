@@ -27,7 +27,7 @@ The method handles a couple of things:
 
 * NOTE: You can customize storage of Unity SDK using `beamClient.SetStorage()` method with your implementation of `IStorage`. It's important to keep the data on client side.
 
-Once handled, the session (private key) is able to sign transactions on behalf of the user. Note that the session key is limited to run transactions for contracts that were added to your game in the first place. If a new contract was added to your game, calling `beamClient.GetActiveSession()` will no longer return that session as valid.
+Once handled, the session (private key) is able to sign transactions on behalf of the user. Note that the session key is limited to run transactions for contracts that were added to your game in the first place. If a new contract was added to your game, calling `beamClient.GetActiveSessionAsync()` will no longer return that session as valid.
 
 ## Retrieving an active Session
 

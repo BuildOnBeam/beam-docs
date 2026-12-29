@@ -13,52 +13,66 @@ If you registered an ERC20 contract, you are able to manage the ERC20 assets for
 Initiating a token transfer would look something like this. In the example below, we are not considering more complicated features like sponsoring transactions just yet - the transaction will be paid for by you - the game developer.
 
 ```typescript
-const transaction = await beam.assets.transferTokenV3("sender-entity-id", {
-  receiverEntityId: "receiver-entity-id",
+const operation = await beam.assets.transferToken("sender-entity-id", {
+  receiverEntityId: "your-receiver-entity-id",
   assetAddress: "your-contract-address",
   amountToTransfer: "10", // 10 means 10 - we don't expect you to consider any other format like gwei
 });
 
 // {
 //   "status": "Pending",
+//   "processing": "Execute",
+//   "authProvider": "Any",
 //   "id": "string",
 //   "createdAt": "2024-06-06T10:27:00.304Z",
 //   "updatedAt": "2024-06-06T10:27:00.304Z",
 //   "gameId": "string",
 //   "userId": "string",
-//   "chainId": 0,
+//   "chainId": 13337,
 //   "url": "string",
-//   "transactions": [
-//      (...)
+//   "actions": [
+//     {
+//       "type": "TransferToken",
+//       (...)
+//     }
 //   ]
 // }
 ```
 
-Operation returned by the method needs to be signed. Learn more about Operations here: [Operations introduction](/sdk/operations/introduction).
+Operation returned by the method needs to be signed. Learn more about Operations here: [Operations introduction](/sdk/player-service/operations/introduction).
 
 ### NFTs transfers (ERC721, ERC1155)
 
 Asset transfers work in a similar fashion as ERC20 token transfers, but instead of calling the `transferToken`, you will need to call the `transferAsset` method and pass an `assetId` property for the asset you want to move around.
 
 ```typescript
-const transaction = await beam.assets.transferAssetV3("sender-entity-id", {
-  receiverEntityId: "receiver-entity-id",
-  assetAddress: "your-contract-address",
-  assetId: "73",
-  amountToTransfer: 1, // amountToTransfer is related to 1155, defaults to 1 and doesn't have to be passed for ERC721 contracts.
+const operation = await beam.assets.transferAsset("sender-entity-id", {
+  assets: [
+    {
+      receiverEntityId: "your-receiver-entity-id",
+      assetAddress: "your-contract-address",
+      assetId: "73",
+      amountToTransfer: 1, // amountToTransfer is related to 1155, defaults to 1 and doesn't have to be passed for ERC721 contracts.
+    },
+  ],
 });
 
 // {
 //   "status": "Pending",
+//   "processing": "Execute",
+//   "authProvider": "Any",
 //   "id": "string",
 //   "createdAt": "2024-06-06T10:27:00.304Z",
 //   "updatedAt": "2024-06-06T10:27:00.304Z",
 //   "gameId": "string",
 //   "userId": "string",
-//   "chainId": 0,
+//   "chainId": 13337,
 //   "url": "string",
-//   "transactions": [
-//      (...)
+//   "actions": [
+//     {
+//       "type": "TransferNFTs",
+//       (...)
+//     }
 //   ]
 // }
 ```
@@ -68,22 +82,27 @@ const transaction = await beam.assets.transferAssetV3("sender-entity-id", {
 Lastly - we offer you the possibility to transfer our native token: BEAM. Depending on the context of your game, you might want to be able to transfer our native token around between profiles.
 
 ```typescript
-const transaction = await beam.assets.transferNativeTokenV3("sender-entity-id", {
-  receiverEntityId: "your-receiver-id",
+const operation = await beam.assets.transferNativeToken("sender-entity-id", {
+  receiverEntityId: "your-receiver-entity-id",
   amountToTransfer: "10", // 10 means 10 - we don't expect you to consider any other format like gwei
 });
 
 // {
 //   "status": "Pending",
+//   "processing": "Execute",
+//   "authProvider": "Any",
 //   "id": "string",
 //   "createdAt": "2024-06-06T10:27:00.304Z",
 //   "updatedAt": "2024-06-06T10:27:00.304Z",
 //   "gameId": "string",
 //   "userId": "string",
-//   "chainId": 0,
+//   "chainId": 13337,
 //   "url": "string",
-//   "transactions": [
-//      (...)
+//   "actions": [
+//     {
+//       "type": "TransferToken",
+//       (...)
+//     }
 //   ]
 // }
 ```

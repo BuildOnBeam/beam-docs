@@ -8,8 +8,8 @@ In order to use the Player API, you need to connect your users to your game. Thi
 In order to connect a user to your game, you can either start the Connection flow using one of our [Platform clients](../player-implementation) or the [Player API](../../api/api-reference) directly.
 
 ### Connecting users using the Connect To Game flow
-When using our [Platform clients](..//player-implementation) it's fairly easy to connect users.
-In case of the Unity client, all you need to do is to call an awaitable method called `ConnectUserToGame`. This method will take care of opening the browser for you on most platforms. You can read more about this in [BuildOnBeam/beam-sdk-unity](https://github.com/BuildOnBeam/beam-sdk-unity).
+When using our [Platform clients](../player-implementation) it's fairly easy to connect users.
+In case of the Unity client, all you need to do is to call an awaitable method called `ConnectUserToGameAsyncV2`. This method will take care of opening the browser for you on most platforms. You can read more about this in [BuildOnBeam/beam-sdk-unity](https://github.com/BuildOnBeam/beam-sdk-unity).
 
 <Tabs items={["Unity", "cURL"]}>
     <Tabs.Tab>

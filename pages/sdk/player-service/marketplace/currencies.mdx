@@ -10,12 +10,13 @@ At the moment of writing the Beam marketplace supports a couple of pre-configure
 const currencies = await beam.marketplace.getChainCurrencies(4337); // the chain ID you want to get the supported currencies for
 
 // {
-//   data: [
+//   "data": [
 //     {
-//       currency: 'USDC'
-//       decimals: 18,
-//       address: '0x007Fdc86FD12924C9116025C7F594843087397E3'
-//     }
+//       "symbol": "USDC",
+//       "decimals": 6,
+//       "address": "0x76BF5E7d2Bcb06b1444C0a2742780051D8D0E304"
+//     },
+//     (...)
 //   ]
 // }
 ```
@@ -24,13 +25,14 @@ const currencies = await beam.marketplace.getChainCurrencies(4337); // the chain
 
 - BEAM (the native token)
 - USDC [0x007Fdc86FD12924C9116025C7F594843087397E3](https://subnets-test.avax.network/beam/token/0x007Fdc86FD12924C9116025C7F594843087397E3)
-- USDT [0x29633Cf4FF2D98347895C7327f83Ab4cd592C808](https://subnets-test.avax.network/beam/token/0x29633Cf4FF2D98347895C7327f83Ab4cd592C808)
+- WBEAM [0xF65B6f9c94187276C7d91F4F74134751d248bFeA](https://subnets-test.avax.network/beam/token/0xF65B6f9c94187276C7d91F4F74134751d248bFeA)
+- RAT [0x52CdE251c19952643BA6c662Ff0Fd7015C9543a1](https://subnets-test.avax.network/beam/token/0x52CdE251c19952643BA6c662Ff0Fd7015C9543a1)
 
 #### Mainnet currencies
 
 - BEAM (the native token)
 - USDC [0x76BF5E7d2Bcb06b1444C0a2742780051D8D0E304](https://subnets.avax.network/beam/token/0x76BF5E7d2Bcb06b1444C0a2742780051D8D0E304)
-- USDT [0x999f90f25a2922ae1b21A06066F7EDEbedad42a9](https://subnets.avax.network/beam/token/0x999f90f25a2922ae1b21A06066F7EDEbedad42a9)
+- WBEAM [0xD51BFa777609213A653a2CD067c9A0132a2D316A](https://subnets.avax.network/beam/token/0xD51BFa777609213A653a2CD067c9A0132a2D316A)
 
 ## Supporting in-game currencies
 
