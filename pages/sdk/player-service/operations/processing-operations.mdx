@@ -25,8 +25,8 @@ When using our SDK, processing an operation is as simple as providing the user `
             if (operationResult.Status == BeamResultType.Success)
             {
                 var operationStatus = operationResult.Result;
-                var isApproved = operationResult.Result == CommonOperationResponse.StatusEnum.Executed;
-                var isRejected = operationResult.Result == CommonOperationResponse.StatusEnum.Rejected;
+                var isApproved = operationResult.Result == PlayerOperationResponse.StatusEnum.Executed;
+                var isRejected = operationResult.Result == PlayerOperationResponse.StatusEnum.Rejected;
                 // (...)
             }
 ```
@@ -43,15 +43,12 @@ Please note that if you use the web interface, we won't provide you with a prope
 //    "status": "Pending",
 //    "id": "clwt0h7ej000c2jckyr2nh0cv",
 //    "createdAt": "2024-05-30T08:46:42.620Z",
-//    "updatedAt": null,
+//    "updatedAt": "2024-05-30T08:46:42.620Z",
 //    "gameId": "cltr8rde601aeakka28hbtuim",
 //    "userId": "clwdehitt005biwog2szib1fh",
 //    "chainId": 13337,
 //    "url": "https://identity.beta.onbeam.com/games/cltr8rde601aeakka28hbtuim/operation/clwt0h7ej000c2jckyr2nh0cv/confirm",
-//    "game": {
-//       ...
-//    },
-//    "transactions": [
+//    "actions": [
 //       ...
 //    ]
 //  }

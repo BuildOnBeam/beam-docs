@@ -37,13 +37,13 @@ The platform clients contains helpers to get users started with Beam within your
 
 #### Initialize the platform client
 
-In order to interact with these clients, you will need a new type of API key - the `Publishable` API key. You will be able to find this API key by regenerating your API keys through the existing API. You can do so programmatically, or by interacting with the method in the [OpenAPI / Swagger UI](https://api.beta.onbeam.com/api/automation#/Game/regenerateApiKeys) interface.
+In order to interact with these clients, you will need the `Publishable` API key. You receive it when you [register your game](../beam-getting-started) in the Dashboard. You can also get new keys by regenerating them, programmatically or through the method in the [OpenAPI / Swagger UI](https://api.beta.onbeam.com/api/automation#/Game/regenerateApiKeys) interface.
 
 
 ```csharp
 var beamClient = gameObject.AddComponent<BeamClient>()
                 .SetBeamApiKey("your-publishable-api-key") // required, sets your Publishable(!) API key
-                .SetEnvironment(BeamEnvironment.Testnet) // optional, defaults to Testnet
+                .SetEnvironment(BeamEnvironment.Beta) // optional, defaults to Beta
                 .SetDebugLogging(true) // optional, defaults to false
                 .SetStorage(yourCustomStorageImplementation); // optional, defaults to PlayerPrefs storage;
 ```
@@ -52,7 +52,7 @@ var beamClient = gameObject.AddComponent<BeamClient>()
 
 ### The request client
 
-The request client is a new client which can be used to generate [Operations](operations/introduction). Both the request clients we offer for the self-custodial services, are structured in similar fashion to the existing SDKs that offer custodial [Profiles](automation-service/profiles/introduction).
+The request client is a new client which can be used to generate [Operations](operations/introduction). Both the request clients we offer for the self-custodial services, are structured in similar fashion to the existing SDKs that offer custodial [Profiles](../automation-service/profiles/introduction).
 
 Keep in mind that we expect you to also use the `Publishable` API key in these clients.
 

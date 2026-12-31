@@ -13,38 +13,38 @@ To make this a bit more tangible, here's an example call you might make. At the 
 
 
 ```csharp
-
-beamClient.TransferAsset('entity-id-of-user', {
-  receiverEntityId: "receiver-entity-id-of-user",
-  assetAddress: "0x9eeaecbe2884aa7e82f450e3fc174f30fc2a8de3",
-  tokenId: 23
-});
+var operation = await beamClient.AssetsApi.TransferAssetAsync(
+    "entity-id-of-user",
+    new TransferAssetRequestInput(
+        assets: new List<TransferAssetRequestInputAssetsInner>
+        {
+            new TransferAssetRequestInputAssetsInner(
+                receiverEntityId: "receiver-entity-id-of-user",
+                assetAddress: "0x9eeaecbe2884aa7e82f450e3fc174f30fc2a8de3",
+                assetId: "23")
+        }));
 
 // {
 //   "status": "Pending",
+//   "processing": "Execute",
+//   "authProvider": "Any",
 //   "id": "clwt0h7ej000c2jckyr2nh0cv",
 //   "createdAt": "2024-05-30T08:46:42.620Z",
-//   "updatedAt": null,
+//   "updatedAt": "2024-05-30T08:46:42.620Z",
 //   "gameId": "cltr8rde601aeakka28hbtuim",
 //   "userId": "clwdehitt005biwog2szib1fh",
 //   "chainId": 13337,
 //   "url": "https://identity.beta.onbeam.com/games/cltr8rde601aeakka28hbtuim/operation/clwt0h7ej000c2jckyr2nh0cv/confirm",
-//   "game": {
-//      ...
-//   },
-//   "transactions": [
+//   "actions": [
 //     {
-//       "type": "OpenfortTransaction",
-//       "status": "Pending",
-//       "id": "clwt0h7ej000d2jck6dolrgoe",
-//       "externalId": "tin_ec87b4c5-0646-43e9-8a3b-1a5956274cc6",
-//       "signature": null,
+//       "type": "TransferNFTs",
+//       "id": "string",
+//       "index": 0,
 //       "operationId": "clwt0h7ej000c2jckyr2nh0cv",
-//       "data": "0xcec36ff1260ebfcc3b306bee7c0404e9147bbcf7788c8b3d989dd757b5bbc3d7"
+//       (...)
 //     }
 //   ]
 // }
-
 ```
 
 In order to Sign this operation, you can either open the `url` for your user, or use [Platform Client](../../platform-clients/introduction) method that will handle it for you. This has added benefit of using [Sessions](../sessions/introduction) if possible.

@@ -21,8 +21,8 @@ If a session is active for the user, the session key is still available in the l
             if (operationResult.Status == BeamResultType.Success)
             {
                 var operationStatus = operationResult.Result;
-                var isApproved = operationResult.Result == CommonOperationResponse.StatusEnum.Executed;
-                var isRejected = operationResult.Result == CommonOperationResponse.StatusEnum.Rejected;
+                var isApproved = operationResult.Result == PlayerOperationResponse.StatusEnum.Executed;
+                var isRejected = operationResult.Result == PlayerOperationResponse.StatusEnum.Rejected;
                 // (...)
             }
 ```

@@ -3,10 +3,12 @@
 Creating a policy is as simple as calling the `CreatePolicy` method. We highly recommend getting a good understanding about policies first by reading the [Understanding policies](/sdk/automation-service/policies/understanding-policies) section.
 
 ```typescript
-const profile = await beam.policies.createPolicy({
+import { CommonAddPolicyRequestInput } from "@onbeam/automation-api-client";
+
+const profile = await beam.policy.createPolicy({
   tokenAddress: "0x0...", // ERC20 token address (contract must be added to your game)
   amount: 1, // the fixed charge or the exchange rate to wei
-  rateType: "Fixed", // 'Fixed' (recommended) or 'Dynamic'
+  rateType: CommonAddPolicyRequestInput.rateType.FIXED, // FIXED (recommended) or DYNAMIC
   chainId: 13337, // 13337 for Beam testnet, 4337 for mainnet
 });
 
@@ -15,7 +17,8 @@ const profile = await beam.policies.createPolicy({
 //   "chainId": 13337,
 //   "token": "string",
 //   "amount": "string",
-//   "rateType": "Fixed"
+//   "rateType": "Fixed",
+//   "depositorId": "string"
 // }
 ```
 
@@ -24,16 +27,16 @@ const profile = await beam.policies.createPolicy({
 If you want to return a list of all active policies in your application use the `GetPolicies` method.
 
 ```typescript
-const profile = await beam.policies.getPolicies();
+const profile = await beam.policy.getPolicies();
 
 // {
 //   "data": [
 //     {
 //      "id": "string",
-//      "chainId": 13337,
 //      "token": "string",
 //      "amount": "string",
-//      "rateType": "Fixed"
+//      "rateType": "Fixed",
+//      "depositorId": "string"
 //     }
 //   ]
 // }
@@ -44,7 +47,7 @@ const profile = await beam.policies.getPolicies();
 If you want to clean up old policies, simply call the `DeletePolicy` method and pass the Policy ID.
 
 ```typescript
-const profile = await beam.policies.deletePolicy("policy-id");
+const profile = await beam.policy.deletePolicy("policy-id");
 
 // {
 //   "success": true,
